@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  scroll-behavior: smooth;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: #ffffff;
+  color: #18181b;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html.dark body {
+  background: #09090b;
+  color: #e4e4e7;
+}
+
+/* Prose light theme (default) */
+.prose {
+  --tw-prose-body: #3f3f46;
+  --tw-prose-headings: #18181b;
+  --tw-prose-lead: #52525b;
+  --tw-prose-links: #4f46e5;
+  --tw-prose-bold: #18181b;
+  --tw-prose-counters: #52525b;
+  --tw-prose-bullets: #a1a1aa;
+  --tw-prose-hr: #e4e4e7;
+  --tw-prose-quotes: #3f3f46;
+  --tw-prose-quote-borders: #6366f1;
+  --tw-prose-captions: #71717a;
+  --tw-prose-code: #4f46e5;
+  --tw-prose-pre-code: #e4e4e7;
+  --tw-prose-pre-bg: #18181b;
+  --tw-prose-th-borders: #e4e4e7;
+  --tw-prose-td-borders: #f4f4f5;
+}
+
+/* Prose dark theme */
+html.dark .prose {
+  --tw-prose-body: #d4d4d8;
+  --tw-prose-headings: #fff;
+  --tw-prose-lead: #a1a1aa;
+  --tw-prose-links: #818cf8;
+  --tw-prose-bold: #fff;
+  --tw-prose-counters: #a1a1aa;
+  --tw-prose-bullets: #52525b;
+  --tw-prose-hr: #3f3f46;
+  --tw-prose-quotes: #d4d4d8;
+  --tw-prose-quote-borders: #6366f1;
+  --tw-prose-captions: #71717a;
+  --tw-prose-code: #a5b4fc;
+  --tw-prose-pre-code: #e4e4e7;
+  --tw-prose-pre-bg: #18181b;
+  --tw-prose-th-borders: #3f3f46;
+  --tw-prose-td-borders: #27272a;
+}
+
+.prose pre {
+  border: 1px solid #3f3f46;
+  border-radius: 0.75rem;
+}
+
+.prose :not(pre) > code {
+  background: #27272a;
+  padding: 0.15em 0.4em;
+  border-radius: 0.3em;
+  font-size: 0.875em;
+}
+
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after {
+  content: '';
+}
+
+.prose img {
+  border-radius: 0.75rem;
+  border: 1px solid #27272a;
+}
+
+.prose a {
+  text-underline-offset: 3px;
+}
+
+.prose details {
+  border: 1px solid #3f3f46;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin: 0.5rem 0;
+}
+
+.prose summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #fff;
+  list-style: none;
+}
